@@ -12,9 +12,16 @@
 #include "hardware/vreg.h"
 #include "hardware/watchdog.h"
 #include "pico/cyw43_arch.h"
+#include "pico/cyw43_driver.h"
+
 
 // Pico SDK speciifically for waiting on conditions
 #include "pico/critical_section.h"
+
+static uint cyw43_pins[CYW43_PIN_INDEX_WL_COUNT] = {
+    36, 37, 37, 37, 39, 38   // REG_ON, DATA_OUT, DATA_IN, HOST_WAKE, CLOCK, CS
+};
+
 
 int reportSeqCounter = 0;
 uint8_t packetCounter = 0;
@@ -148,6 +155,8 @@ int main() {
     tusb_init(BOARD_TUD_RHPORT, &dev_init);
     tud_disconnect();
     board_init_after_tusb();
+
+    cyw43_set_pins_wl(cyw43_pins);
 
     if (cyw43_arch_init()) {
         printf("Failed to initialize CYW43\n");

@@ -23,15 +23,19 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif ()
 # ====================================================================================
-set(PICO_BOARD pico2_w CACHE STRING "Board type")
+list(APPEND PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
+set(PICO_BOARD waveshare_rp2350b_plus_w)
+set(PICO_PLATFORM rp2350)
+set(PICO_CYW43_SUPPORTED 1)
 
-#set(PICO_CYW43_SUPPORTED 1)
 #set(PICO_CYW43_ARCH_THREADSAFE_BACKGROUND 1)
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
 project(ds5-bridge C CXX ASM)
+
+add_compile_definitions(CYW43_PIN_WL_DYNAMIC=1)
 
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
